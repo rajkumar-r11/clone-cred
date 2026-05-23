@@ -1,0 +1,117 @@
+@import 'tailwindcss';
+@import 'locomotive-scroll/dist/locomotive-scroll.css';
+@import 'swiper/css';
+@import 'swiper/css/pagination';
+@import 'swiper/css/navigation';
+
+@theme {
+  --font-display: 'Syne', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --color-cred-black: #0a0a0b;
+  --color-cred-surface: #121214;
+  --color-cred-elevated: #1a1a1e;
+  --color-cred-border: #2a2a30;
+  --color-cred-muted: #8b8b95;
+  --color-cred-cream: #f5f0e8;
+  --color-cred-accent: #e8d5b5;
+  --color-cred-gold: #c9a962;
+  --color-cred-purple: #6b4ce6;
+  --color-cred-pink: #e85d8a;
+  --color-cred-teal: #3dd6c3;
+}
+
+@layer base {
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-cred-black font-body text-cred-cream antialiased;
+  }
+
+  ::selection {
+    @apply bg-cred-gold/30 text-white;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-cred-cream via-cred-accent to-cred-gold bg-clip-text text-transparent;
+  }
+
+  .mesh-hero {
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgb(107 76 230 / 0.35), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 0%, rgb(232 93 138 / 0.15), transparent),
+      radial-gradient(ellipse 50% 30% at 0% 50%, rgb(61 214 195 / 0.1), transparent);
+  }
+
+  .glass-panel {
+    @apply border border-white/10 bg-white/5 backdrop-blur-xl;
+  }
+
+  .neopop-shadow {
+    box-shadow: 4px 4px 0 0 rgb(245 240 232 / 0.9);
+  }
+
+  .neopop-shadow-sm {
+    box-shadow: 3px 3px 0 0 rgb(245 240 232 / 0.75);
+  }
+
+  .neopop-shadow-hover {
+    box-shadow: 6px 6px 0 0 rgb(245 240 232 / 0.95);
+  }
+
+  .section-padding {
+    @apply py-12 sm:py-16;
+  }
+
+  .cta-premium {
+    box-shadow:
+      4px 4px 0 0 rgb(245 240 232 / 0.9),
+      0 0 40px rgb(201 169 98 / 0.2);
+  }
+
+  .cta-premium:hover {
+    box-shadow:
+      6px 6px 0 0 rgb(245 240 232 / 0.95),
+      0 0 56px rgb(201 169 98 / 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-reduce\:opacity-25 {
+    opacity: 0.25;
+  }
+}
+
+.features-swiper .swiper-pagination-bullet,
+.testimonials-swiper .swiper-pagination-bullet {
+  @apply bg-white/30 opacity-100;
+}
+
+.features-swiper .swiper-pagination-bullet-active,
+.testimonials-swiper .swiper-pagination-bullet-active {
+  @apply bg-cred-gold;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee 28s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
